@@ -675,7 +675,7 @@ function playerStage(){
     html += `<section class="card"><span class="eyebrow">Tonight’s episode</span><p class="big">Gooood evening, tonight’s participants!</p>
       <p>Tonight we have <b>${ep.questions.length} photo${ep.questions.length===1?'':'s'}</b>. They begin easy and gradually get harder. Let’s start in 3…2…1</p>
       ${ep.prizeNote?`<p class="muted">🎁 ${esc(ep.prizeNote)}</p>`:''}
-      <div class="stack" style="gap:6px"><span class="eyebrow">In the studio</span><div class="who-list">${ids.map(p=>`<span class="chip ${role(p)==='council'?'council':''}"><span class="dot"></span>${esc(nameOf(p))}</span>`).join('')||'<span class="muted">Nobody yet</span>'}</div></div></section>`;
+      <div class="stack" style="gap:6px"><span class="eyebrow">In the studio</span><div class="who-list">${ids.filter(isHere).map(p=>`<span class="chip ${role(p)==='council'?'council':''}"><span class="dot"></span>${esc(nameOf(p))}</span>`).join('')||'<span class="muted">Nobody yet</span>'}</div></div></section>`;
     html += castCard(false);
     html += submitCard();
     html += rulesCard(true);
@@ -745,7 +745,7 @@ function hostRun(){
   const i = L.q||0, n = ep.questions.length, r = questionResult(ep,i), sec = (S.secrets[ep.id]||{}).answers||[], key = sec[i]||{};
   html += `<section class="card"><div class="spread"><span class="eyebrow">${esc(ep.title)} · ${ph==='lobby'?'Lobby':'Question '+(i+1)+' of '+n}</span><span class="chip">${esc(ph.replace('-',' '))}</span></div>`;
   if(ph==='lobby'){
-    html += `<p>${Object.keys(S.players).length} people in the studio.</p>${n?`<span class="eyebrow">Up first · only you see this until you show it</span>${photoFigure(ep,0)}`:''}<div class="row"><button class="btn gold" data-act="showQ" data-v="0" ${n?'':'disabled'}>Show Question 1</button><button class="btn ghost" data-act="toIdle">Cancel</button></div>`;
+    html += `${lobbyListHTML()}${n?`<span class="eyebrow">Up first · only you see this until you show it</span>${photoFigure(ep,0)}`:''}<div class="row"><button class="btn gold" data-act="showQ" data-v="0" ${n?'':'disabled'}>Show Question 1</button><button class="btn ghost" data-act="toIdle">Cancel</button></div>`;
   } else {
     html += `<p class="big">${esc(r.q.prompt||DEFAULT_PROMPT)}</p>
       ${photoFigure(ep,i)}
@@ -852,6 +852,33 @@ function render(){
   app.innerHTML = html;
   if(aid){ const el = document.getElementById(aid); if(el){ el.focus({preventScroll:true}); if(sel && el.setSelectionRange) try{ el.setSelectionRange(sel[0], sel[1]); }catch(e){} } }
 }
+/* ---------- who's here: each joined player checks in every 20 seconds while a show is on ---------- */
+const HERE_MS = 75000;
+const isHere = p => { const t = (S.players[p]||{}).seenAt; return !!t && Math.abs(Date.now()-t) < HERE_MS; };
+function lobbyListHTML(){
+  const ids = Object.keys(S.players).sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));
+  const here = ids.filter(isHere), away = ids.filter(p=>!isHere(p));
+  const chip = (p,on) => `<span class="chip ${role(p)==='council'?'council':''}" ${on?'':'style="opacity:.55"'}>${on?'<span class="dot"></span>':''}${esc(nameOf(p))}${role(p)==='council'?' · Council':''}</span>`;
+  return `<div class="stack" style="gap:6px"><span class="eyebrow">In the lobby now (${here.length})</span>
+    <div class="who-list">${here.map(p=>chip(p,true)).join('')||'<span class="muted">Nobody yet. People show up here as they open the link.</span>'}</div></div>
+    ${away.length?`<div class="stack" style="gap:6px"><span class="eyebrow">Signed up, not here yet (${away.length})</span><div class="who-list">${away.map(p=>chip(p,false)).join('')}</div></div>`:''}`;
+}
+let lastBeat = 0;
+function heartbeat(force){
+  if(!S.db || !S.pid || !S.players[S.pid] || document.visibilityState==='hidden') return;
+  const ph = S.live.phase||'idle';
+  if(ph==='idle' || ph==='final') return;
+  if(!force && Date.now()-lastBeat < 19000) return;
+  lastBeat = Date.now();
+  S.db.doc('players/'+S.pid).update({seenAt: lastBeat}).catch(()=>{});
+}
+setInterval(() => {
+  heartbeat(false);
+  // keep the host's lobby list fresh as people come and go
+  const a = document.activeElement;
+  if(S.isHost && S.view==='host' && S.live.phase==='lobby' && !(a && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) render();
+}, 5000);
+document.addEventListener('visibilitychange', () => heartbeat(true));
 setInterval(() => document.querySelectorAll('[data-countdown]').forEach(el => el.textContent = cd(+el.dataset.countdown)), 1000);
 
 /* ---------- events ---------- */
@@ -937,7 +964,7 @@ app.addEventListener('click', e => {
     join(){
       const name = (S.inputs.joinName||'').trim();
       if(!name){ toast('Add your name first.'); return; }
-      const doc = {name, role: S.inputs.joinRole==='council'?'council':'contestant', joinedAt: Date.now()};
+      const doc = {name, role: S.inputs.joinRole==='council'?'council':'contestant', joinedAt: Date.now(), seenAt: Date.now()};
       S.players = {...S.players, [S.pid]: doc}; render();
       writeDoc('players/'+S.pid, doc).catch(() => { const p={...S.players}; delete p[S.pid]; S.players=p; S.canWrite=false; render(); });
     },
@@ -1188,7 +1215,7 @@ async function boot(){
     fresh(s.metadata); S.live = s.exists ? s.data() : {};
     const pk = (S.live.phase||'')+':'+(S.live.q||0);
     if(lastPhaseKey && pk!==lastPhaseKey && S.live.phase==='question') tone('open');
-    lastPhaseKey = pk; render();
+    lastPhaseKey = pk; render(); heartbeat(false);
   }, onErr);
   db.doc('show/ledger').onSnapshot(s => {
     fresh(s.metadata); const d = s.exists ? s.data() : {};
@@ -1198,7 +1225,7 @@ async function boot(){
     lastMarks = my; render();
   }, onErr);
   db.collection('episodes').onSnapshot(q => { fresh(q.metadata); S.episodes = q.docs.map(d => ({id:d.id, questions:[], ...d.data()})); render(); }, onErr);
-  db.collection('players').onSnapshot(q => { fresh(q.metadata); const m={}; q.docs.forEach(d => m[d.id]=d.data()); S.players = m; render(); }, onErr);
+  db.collection('players').onSnapshot(q => { fresh(q.metadata); const m={}; q.docs.forEach(d => m[d.id]=d.data()); S.players = m; render(); if(!lastBeat) heartbeat(true); }, onErr);
   db.collection('answers').onSnapshot(q => { fresh(q.metadata); const m={}; q.docs.forEach(d => m[d.id]=d.data()); S.answers = m; render(); }, onErr);
   db.collection('submissions/'+S.pid+'/items').onSnapshot(q => { const m={}; q.docs.forEach(d => m[d.id]=d.data()); S.mySubs = m; render(); }, ()=>{});
 }
