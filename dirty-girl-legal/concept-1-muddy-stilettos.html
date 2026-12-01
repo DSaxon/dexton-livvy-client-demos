@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIRTY GIRL Legal — Business Law Firm for Women Entrepreneurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#141210;--ink-2:#2B2724;--ivory:#FAF6F0;--cream:#F2EBE1;--blush:#F4DDE3;
+  --pink:#CC3366;--gold:#B08D4A;--gold-lt:#D9C08A;--muted:#6E655C;--line:#E2D8CB;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--ivory);color:var(--ink);line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.serif{font-family:'Playfair Display',serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 2rem}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500;display:flex;align-items:center;gap:.9rem}
+.eyebrow::before{content:'';width:34px;height:1px;background:var(--gold)}
+.rule{display:flex;align-items:center;gap:.6rem;justify-content:center}
+.rule span{display:block;height:2px;width:60px;background:var(--blush);box-shadow:0 4px 0 var(--blush)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;font-family:'Jost';font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;text-decoration:none;border:1px solid var(--ink);transition:all .25s;cursor:pointer;background:none}
+.btn-dark{background:var(--ink);color:var(--ivory)}
+.btn-dark:hover{background:var(--pink);border-color:var(--pink)}
+.btn-line:hover{background:var(--ink);color:var(--ivory)}
+
+/* top bar */
+.util{background:var(--ink);color:var(--gold-lt);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:1rem}
+.util a{text-decoration:none;opacity:.85}
+.util-r{display:flex;gap:1.6rem}
+/* nav */
+nav{background:var(--ivory);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:88px}
+.logo img{height:52px;width:auto}
+.links{display:flex;gap:2.2rem;list-style:none;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.links a{text-decoration:none;position:relative;padding:.3rem 0}
+.links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--pink);transition:width .25s}
+.links a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100vh - 126px);max-height:860px}
+.hero-copy{padding:5rem 4rem 4rem max(2rem,calc((100vw - 1240px)/2 + 2rem));display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-family:'Playfair Display';font-weight:900;font-size:clamp(2.8rem,5.6vw,5.2rem);line-height:1.02;letter-spacing:-.01em;margin:1.6rem 0 1.6rem}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--pink)}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:500px;font-weight:300;margin-bottom:2.4rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.9)}
+.hero-img .tag{position:absolute;left:2rem;bottom:2rem;background:var(--ivory);padding:1.2rem 1.5rem;max-width:300px}
+.hero-img .tag strong{font-family:'Playfair Display';font-style:italic;font-size:1.25rem;display:block;line-height:1.3}
+.hero-img .tag span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+/* press strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream)}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.6rem 2rem;flex-wrap:wrap}
+.strip small{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.strip ul{display:flex;gap:3rem;list-style:none;font-family:'Playfair Display';font-size:1.25rem;font-style:italic;color:var(--ink-2);flex-wrap:wrap}
+
+/* intro */
+section{padding:7rem 0}
+.intro{display:grid;grid-template-columns:5fr 7fr;gap:5rem;align-items:start}
+.intro h2{font-family:'Playfair Display';font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.1;font-weight:700;margin-top:1.4rem}
+.intro h2 em{color:var(--pink);font-weight:500}
+.intro-body p{font-size:1.05rem;color:var(--ink-2);margin-bottom:1.3rem;font-weight:300}
+.intro-body p:first-child::first-letter{font-family:'Playfair Display';float:left;font-size:4.6rem;line-height:.85;padding:.35rem .6rem 0 0;color:var(--pink);font-weight:900}
+.signoff{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.4rem;border-top:1px solid var(--line)}
+.signoff div{padding:1.4rem 1rem 0 0;font-family:'Playfair Display';font-style:italic;font-size:1.15rem}
+.signoff div b{display:block;font-family:'Jost';font-style:normal;font-size:.68rem;letter-spacing:.24em;color:var(--gold);font-weight:500;margin-bottom:.3rem}
+
+/* manifesto */
+.manifesto{background:var(--ink);color:var(--ivory);text-align:center;position:relative;overflow:hidden}
+.manifesto::before{content:'';position:absolute;inset:0;background:url(assets/hero-mud.jpg) center/cover;opacity:.12;filter:grayscale(1)}
+.manifesto .wrap{position:relative;max-width:900px}
+.manifesto .eyebrow{justify-content:center}
+.manifesto .eyebrow::before{display:none}
+.manifesto blockquote{font-family:'Playfair Display';font-size:clamp(1.8rem,3.4vw,2.9rem);line-height:1.3;font-weight:500;margin:2rem 0}
+.manifesto blockquote em{color:var(--gold-lt)}
+.manifesto p{color:rgba(250,246,240,.65);max-width:640px;margin:0 auto 1rem;font-weight:300}
+.manifesto .rule{margin-top:2.4rem}
+
+/* services */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3.5rem;flex-wrap:wrap}
+.sec-head h2{font-family:'Playfair Display';font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.1;margin-top:1rem}
+.sec-head p{max-width:420px;color:var(--muted);font-weight:300}
+.svc-feature{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:2rem}
+.svc-card{background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(20,18,16,.28)}
+.svc-card .img{aspect-ratio:4/3;overflow:hidden}
+.svc-card .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.svc-card:hover .img img{transform:scale(1.05)}
+.svc-card .body{padding:1.8rem}
+.svc-card .num{font-family:'Playfair Display';font-style:italic;color:var(--gold);font-size:1rem}
+.svc-card h3{font-family:'Playfair Display';font-size:1.6rem;margin:.3rem 0 .7rem}
+.svc-card p{font-size:.95rem;color:var(--muted);font-weight:300;margin-bottom:1.2rem}
+.svc-card a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--pink);padding-bottom:.2rem}
+.svc-list{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.svc-list a{display:flex;justify-content:space-between;align-items:center;padding:1.6rem 1.2rem 1.6rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:'Playfair Display';font-size:1.35rem;transition:color .2s,padding .2s}
+.svc-list a:hover{color:var(--pink);padding-left:.6rem}
+.svc-list a span{font-family:'Jost';font-size:.7rem;letter-spacing:.2em;color:var(--gold)}
+
+/* april */
+.april{background:var(--blush)}
+.april-grid{display:grid;grid-template-columns:5fr 6fr;gap:5rem;align-items:center}
+.april-photo{position:relative}
+.april-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.april-photo::after{content:'';position:absolute;inset:1.4rem -1.4rem -1.4rem 1.4rem;border:1px solid var(--gold);z-index:-1}
+.april-photo{z-index:0}
+.april h2{font-family:'Playfair Display';font-size:clamp(2.4rem,4.4vw,4rem);line-height:1;margin:1rem 0 .4rem;font-weight:900}
+.april h2 em{color:var(--pink);font-weight:500}
+.april .role{font-family:'Playfair Display';font-style:italic;font-size:1.25rem;color:var(--ink-2);margin-bottom:1.6rem}
+.april p{color:var(--ink-2);font-weight:300;margin-bottom:1.1rem}
+.creds{list-style:none;margin:1.8rem 0 2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.9rem 2rem}
+.creds li{font-size:.9rem;padding-left:1.3rem;position:relative}
+.creds li::before{content:'';position:absolute;left:0;top:.7em;width:7px;height:7px;background:var(--pink);transform:rotate(45deg)}
+
+/* club stories */
+.stories-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.story{background:#fff;border:1px solid var(--line);padding:2.6rem;display:flex;flex-direction:column}
+.story .q{font-family:'Playfair Display';font-size:4rem;color:var(--pink);line-height:.6;height:2rem}
+.story p{font-family:'Playfair Display';font-size:1.18rem;line-height:1.6;font-style:italic;color:var(--ink-2);flex:1}
+.story .who{display:flex;align-items:center;gap:1rem;margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.story .who img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.story .who b{display:block;font-weight:500}
+.story .who span{font-size:.8rem;color:var(--muted)}
+
+/* programs */
+.programs{background:var(--cream)}
+.prog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.prog{border:1px solid var(--line);background:var(--ivory);padding:2rem 1.6rem;transition:background .25s,color .25s}
+.prog:hover{background:var(--ink);color:var(--ivory)}
+.prog:hover p{color:rgba(250,246,240,.7)}
+.prog .ic{font-family:'Playfair Display';font-style:italic;color:var(--gold);font-size:2.2rem;line-height:1}
+.prog h3{font-family:'Playfair Display';font-size:1.3rem;margin:1rem 0 .5rem}
+.prog p{font-size:.9rem;color:var(--muted);font-weight:300}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:4fr 7fr;gap:5rem}
+.faq-grid h2{font-family:'Playfair Display';font-size:clamp(2rem,3.4vw,3rem);line-height:1.1;margin:1rem 0}
+.faq-grid > div > p{color:var(--muted);font-weight:300}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:1.6rem 0;font-family:'Playfair Display';font-size:1.3rem;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--pink);font-family:'Jost';font-weight:300;font-size:1.6rem;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 1.6rem;color:var(--ink-2);font-weight:300;max-width:620px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--ivory)}
+.contact-grid{display:grid;grid-template-columns:5fr 6fr;gap:5rem}
+.contact h2{font-family:'Playfair Display';font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.05;margin:1rem 0 1.4rem}
+.contact h2 em{color:var(--pink);font-weight:500}
+.contact .lead{color:rgba(250,246,240,.65);font-weight:300;margin-bottom:2.4rem}
+.cinfo{list-style:none;border-top:1px solid rgba(250,246,240,.15)}
+.cinfo li{padding:1.1rem 0;border-bottom:1px solid rgba(250,246,240,.15);display:flex;gap:1.5rem}
+.cinfo b{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-lt);font-weight:500;min-width:80px;padding-top:.2rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-lt)}
+.field input,.field textarea,.field select{background:transparent;border:0;border-bottom:1px solid rgba(250,246,240,.3);color:var(--ivory);font-family:'Jost';font-size:1rem;padding:.7rem 0;outline:none;transition:border-color .2s}
+.field select option{color:var(--ink)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink)}
+.field textarea{resize:vertical;min-height:90px}
+.contact .btn{border-color:var(--pink);background:var(--pink);color:#fff;justify-self:start}
+.contact .btn:hover{background:transparent}
+.note{font-size:.8rem;color:rgba(250,246,240,.45);grid-column:1/-1}
+.ok{display:none;grid-column:1/-1;color:var(--gold-lt);font-family:'Playfair Display';font-style:italic;font-size:1.2rem}
+
+footer{background:#0B0A09;color:rgba(250,246,240,.6);padding:4rem 0 2rem;font-size:.88rem}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:3rem;margin-bottom:3rem}
+.foot img{height:46px;width:auto;margin-bottom:1.2rem}
+.foot h4{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-lt);font-weight:500;margin-bottom:1rem}
+.foot ul{list-style:none;display:grid;gap:.5rem}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--pink)}
+.news{display:flex;border-bottom:1px solid rgba(250,246,240,.3);margin-top:1rem}
+.news input{flex:1;background:none;border:0;color:#fff;padding:.7rem 0;font-family:'Jost';outline:none}
+.news button{background:none;border:0;color:var(--pink);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;cursor:pointer}
+.legal{border-top:1px solid rgba(250,246,240,.1);padding-top:1.6rem;display:flex;justify-content:space-between;font-size:.78rem;flex-wrap:wrap;gap:.6rem}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .links{display:none}.burger{display:block}
+  .links.open{display:flex;flex-direction:column;position:absolute;top:88px;left:0;right:0;background:var(--ivory);padding:1.5rem 2rem;border-bottom:1px solid var(--line);gap:1.2rem}
+  .hero{grid-template-columns:1fr;max-height:none}
+  .hero-copy{padding:4rem 2rem}
+  .hero-img{height:70vw;max-height:520px}
+  .intro,.april-grid,.faq-grid,.contact-grid,.stories-grid{grid-template-columns:1fr;gap:3rem}
+  .svc-feature{grid-template-columns:1fr}
+  .svc-list{grid-template-columns:1fr}
+  .prog-grid{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:0 1rem}
+  .util-r a:not(:first-child){display:none}
+  .nav-cta{display:none!important}
+  section{padding:4.5rem 0}
+  .hero-copy{padding:3rem 1rem}
+  .prog-grid,.foot,.creds,form{grid-template-columns:1fr}
+  .signoff{grid-template-columns:1fr}
+  .story{padding:1.8rem}
+  .strip ul{gap:1.4rem;font-size:1.05rem}
+  .april-photo::after{inset:1rem -.6rem -1rem .6rem}
+}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="wrap">
+  <span>Upper Marlboro, MD · Serving Maryland &amp; DC</span>
+  <div class="util-r"><a href="tel:+12404175259">(240) 417-5259</a><a href="#faq">FAQs</a><a href="#contact">Book Now</a></div>
+</div></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><img src="assets/logo-black.png" alt="DIRTY GIRL Legal"></a>
+  <ul class="links" id="links">
+    <li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#programs">Programs</a></li><li><a href="#stories">The Club</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn btn-dark nav-cta" href="#contact" style="padding:.85rem 1.4rem">Book a Consult</a>
+  <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+</div></nav>
+
+<header class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Business Law · Maryland &amp; DC</div>
+    <h1>The business law firm for women who build it <em>right.</em></h1>
+    <p class="lead">Legal structure, strategic protection and real-world execution, so you can scale without breaking what you've already built.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-dark" href="#contact">Book Your Consultation →</a>
+      <a class="btn btn-line" href="#services">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="assets/hero-mud.jpg" alt="Woman with mud on her face holding a metal heart">
+    <div class="tag"><span>Our promise</span><strong>Our stilettos are muddy. We have the scars and accolades to prove it.</strong></div>
+  </div>
+</header>
+
+<div class="strip"><div class="wrap">
+  <small>April's products have been carried by</small>
+  <ul><li>Starbucks</li><li>Nordstrom</li><li>Wegmans</li><li>QVC</li></ul>
+</div></div>
+
+<section id="about"><div class="wrap intro reveal">
+  <div>
+    <div class="eyebrow">What is DIRTY GIRL Legal?</div>
+    <h2>Not your typical law firm. <em>Not even close.</em></h2>
+  </div>
+  <div class="intro-body">
+    <p>We exist for women who are serious about their business and even more serious about building it right. This isn't surface-level support. We're not here to pretend that business is clean and easy. It's dirty, gritty, and not for the average person.</p>
+    <p>We are entrepreneurs who have built, scaled, failed and rebuilt. We understand your journey because we've walked it, and we're not behind-the-desk lawyers with no real-world business experience. And yes, men are welcome to work with us too.</p>
+    <div class="signoff">
+      <div><b>Step 01</b>Grab a shovel.</div>
+      <div><b>Step 02</b>Snap off the press-ons.</div>
+      <div><b>Step 03</b>Let's get to work.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="manifesto"><div class="wrap reveal">
+  <div class="eyebrow">Why the name?</div>
+  <blockquote>"Greatness isn't found in clean, comfortable places. Real power comes when you have the courage to <em>get in the dirt.</em>"</blockquote>
+  <p>The dirt is our challenges, our fears, and every story we've been told about what we can't do. When we dig deep, we face what's hidden. And when we keep digging, we uncover opportunity and brilliance.</p>
+  <div class="rule"><span></span><span style="background:var(--gold);box-shadow:none;width:10px;height:10px;transform:rotate(45deg)"></span><span></span></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><div class="eyebrow">What we offer</div><h2>Shovels down.<br>Dig deep.</h2></div>
+    <p>Bold legal strategy for women entrepreneurs in DC and Maryland: protect what you have, grow what's working, and scale with confidence.</p>
+  </div>
+  <div class="svc-feature">
+    <article class="svc-card reveal"><div class="img"><img src="assets/Business-Law.jpg" alt=""></div><div class="body"><span class="num">No. 01</span><h3>Business Law</h3><p>Entity formation, contracts, partnership agreements and the legal foundation your company stands on.</p><a href="#contact">Learn more</a></div></article>
+    <article class="svc-card reveal"><div class="img"><img src="assets/Business-Consulting.jpg" alt=""></div><div class="body"><span class="num">No. 02</span><h3>Business Consulting</h3><p>Strategy from people who've actually built companies: growth plans, operations and the hard calls in between.</p><a href="#contact">Learn more</a></div></article>
+    <article class="svc-card reveal"><div class="img"><img src="assets/General-Counsel.jpg" alt=""></div><div class="body"><span class="num">No. 03</span><h3>General Counsel</h3><p>An ongoing legal partner in your corner for leases, hiring, buyouts and every decision before you pull the trigger.</p><a href="#contact">Learn more</a></div></article>
+  </div>
+  <div class="svc-list reveal">
+    <a href="#contact">Food &amp; Beverage <span>04 →</span></a>
+    <a href="#contact">Real Estate <span>05 →</span></a>
+    <a href="#contact">Wills &amp; Trusts <span>06 →</span></a>
+  </div>
+</div></section>
+
+<section class="april" id="april"><div class="wrap april-grid">
+  <div class="april-photo reveal"><img src="assets/portrait-studio.jpg" alt="April N. Richardson, Esq."></div>
+  <div class="reveal">
+    <div class="eyebrow">Meet the founder</div>
+    <h2>She's <em>so</em> dirty.</h2>
+    <div class="role">April N. Richardson, Esq. · Attorney &amp; American Businesswoman</div>
+    <p>More than 20 years as a business and real estate attorney. 15 years as a food entrepreneur. A single mother who dug deep and found opportunity where others saw obstacles.</p>
+    <p>As a white collar crimes investigator and prosecutor she trained the Secret Service and FBI. Then she built two bakeries, a baked goods manufacturing company, and the nation's first Black-owned food hall.</p>
+    <ul class="creds">
+      <li>J.D., George Washington University</li>
+      <li>B.A., University of Maryland Eastern Shore</li>
+      <li>Georgetown Masters in Real Estate studies</li>
+      <li>Founder, Baked In Baltimore &amp; DC Sweet Potato Cake</li>
+    </ul>
+    <a class="btn btn-dark" href="#contact">Girl, Book the Consultation</a>
+  </div>
+</div></section>
+
+<section id="stories"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><div class="eyebrow">The DIRTY GIRL Club</div><h2>Women who get in<br>the dirt and win.</h2></div>
+    <p>We don't just represent them. We believe in them. Read their stories, support their businesses, and see the mindset in action.</p>
+  </div>
+  <div class="stories-grid">
+    <article class="story reveal"><div class="q">"</div><p>From late-night strategy sessions to legal compliance, DIRTY GIRL Legal was there from day one. Today AprilMay's pediatric mental health services reach schools across the Washington, DC region.</p><div class="who"><img src="assets/michele.jpg" alt=""><div><b>S. Michele Swinson</b><span>CEO, AprilMay Inc.</span></div></div></article>
+    <article class="story reveal"><div class="q">"</div><p>Lease negotiations, employee management, partner buyouts and M&amp;A, worked side by side so every move was calculated. Ellicott City Dermatology is now a premier med spa powerhouse in Maryland.</p><div class="who"><img src="assets/sonia.jpg" alt=""><div><b>Sonia Singh</b><span>Founder, Ellicott City Aesthetics</span></div></div></article>
+  </div>
+</div></section>
+
+<section class="programs" id="programs"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><div class="eyebrow">Let's collaborate</div><h2>Programs &amp; speaking</h2></div>
+    <p>Learn to say "NOPE" to things that don't serve you. A raised hand means you're ready, willing and able to get dirty.</p>
+  </div>
+  <div class="prog-grid">
+    <div class="prog reveal"><div class="ic">i.</div><h3>Seminars &amp; Workshops</h3><p>Hands-on sessions for founders who want to build with relentless execution.</p></div>
+    <div class="prog reveal"><div class="ic">ii.</div><h3>Keynotes &amp; Panels</h3><p>April's "I Will" message on grit, ownership and building a legacy.</p></div>
+    <div class="prog reveal"><div class="ic">iii.</div><h3>Podcast Guest</h3><p>Real talk on law, food, real estate and the business of being a woman founder.</p></div>
+    <div class="prog reveal"><div class="ic">iv.</div><h3>Take the Pledge</h3><p>Commit to no excuses, embracing the grind, and getting uncomfortable.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap faq-grid">
+  <div class="reveal"><div class="eyebrow">FAQ</div><h2>Ask away.</h2><p>We won't answer legal questions here, but we'll point you to a discovery call where we can.</p></div>
+  <div class="reveal">
+    <details open><summary>What is the DIRTY GIRL mindset?</summary><p>Refusing to make excuses, embracing the grind, and not being afraid to get uncomfortable. It's facing the hard parts of business head-on and digging until you find the opportunity underneath.</p></details>
+    <details><summary>What makes you different from other law firms?</summary><p>We're entrepreneurs first. We've built, scaled, failed and rebuilt our own companies, so our legal advice comes with real-world execution, not theory from behind a desk.</p></details>
+    <details><summary>Can men work with DIRTY GIRL Legal?</summary><p>Yes. Our focus is women entrepreneurs, and anyone who's serious about building their business the right way is welcome here.</p></details>
+    <details><summary>Where do you practice?</summary><p>We serve business owners throughout Maryland and Washington, DC from our office in Upper Marlboro, MD.</p></details>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap contact-grid">
+  <div class="reveal">
+    <div class="eyebrow">Talk dirty to us</div>
+    <h2>Stop waiting. <em>Act now.</em></h2>
+    <p class="lead">Let us pull you from the mud and get you back on solid ground. Tell us about your business and we'll be in touch to schedule your discovery call.</p>
+    <ul class="cinfo">
+      <li><b>Phone</b><a href="tel:+12404175259">+1 (240) 417-5259</a></li>
+      <li><b>Email</b><a href="mailto:info@dirtygirllegal.com">info@dirtygirllegal.com</a></li>
+      <li><b>Office</b><span>1441 McCormick Drive, Suite 1040, Box #104<br>Upper Marlboro, MD 20774</span></li>
+    </ul>
+  </div>
+  <form class="reveal" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+    <div class="field"><label>Name</label><input required></div>
+    <div class="field"><label>Email</label><input type="email" required></div>
+    <div class="field"><label>Phone</label><input type="tel"></div>
+    <div class="field"><label>Name of Business</label><input></div>
+    <div class="field"><label>Location of Business</label><input></div>
+    <div class="field"><label>I need help with</label><select><option>Business Law</option><option>Business Consulting</option><option>General Counsel</option><option>Food &amp; Beverage</option><option>Real Estate</option><option>Wills &amp; Trusts</option><option>Speaking / Workshops</option></select></div>
+    <div class="field full"><label>Message</label><textarea></textarea></div>
+    <button class="btn" type="submit">Submit →</button>
+    <p class="note">Submitting this form does not create an attorney-client relationship.</p>
+    <p class="ok">Demo only: in the live site this sends to info@dirtygirllegal.com.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><img src="assets/logo-white.png" alt="DIRTY GIRL Legal"><p>Business law and consulting for women entrepreneurs in DC &amp; Maryland.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#programs">Workshops</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>Links</h4><ul><li><a href="#faq">FAQs</a></li><li><a href="#">Company News</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#programs">Take the Pledge</a></li></ul></div>
+    <div><h4>Join the DIRTY GIRL Club</h4><p>The dirtiest updates, tips and exclusive offers, straight to your inbox.</p><form class="news" onsubmit="event.preventDefault();this.querySelector('input').value='Thanks! (demo)'" style="display:flex"><input type="email" placeholder="Your email"><button>Join</button></form></div>
+  </div>
+  <div class="legal"><span>© 2026 DIRTY GIRL Legal. All rights reserved. Attorney advertising.</span><span>Instagram · LinkedIn · TikTok · Facebook · X</span></div>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+</script>
+</body>
+</html>
