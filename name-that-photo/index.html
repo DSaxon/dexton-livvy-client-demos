@@ -213,7 +213,7 @@ let ac = null;
 function tone(kind){
   if(!ac) return;
   try{
-    const seq = kind==='ok' ? [[660,0],[880,.12],[1320,.24]] : kind==='no' ? [[180,0],[140,.18]] : [[523,0],[784,.14]];
+    const seq = kind==='chat' ? [[988,0],[1319,.09]] : kind==='ok' ? [[660,0],[880,.12],[1320,.24]] : kind==='no' ? [[180,0],[140,.18]] : [[523,0],[784,.14]];
     seq.forEach(([f,t]) => {
       const o = ac.createOscillator(), g = ac.createGain();
       o.type = kind==='no' ? 'sawtooth' : 'triangle'; o.frequency.value = f;
@@ -870,6 +870,7 @@ function render(){
   const log1 = document.getElementById('chatlog');
   if(log1){ log1.scrollTop = stick ? log1.scrollHeight : top0; markChatSeen(); }
   S.chatStick = false;
+  try{ chatAlerts(); }catch(e){}
   if(aid){ const el = document.getElementById(aid); if(el){ el.focus({preventScroll:true}); if(sel && el.setSelectionRange) try{ el.setSelectionRange(sel[0], sel[1]); }catch(e){} } }
 }
 /* ---------- family chat ----------
@@ -895,7 +896,7 @@ function chatHTML(){
   const canSend = hostView || (joined && !muted);
   return `<section class="chatbox" aria-label="Family chat">
     <div class="chathead"><span class="eyebrow">Family chat${muted?' · paused':''}</span>
-      <span class="row" style="gap:6px">${hostView?`<button class="btn sm ghost" data-act="chatMute">${muted?'Open chat':'Pause chat'}</button><button class="btn sm ghost" data-act="chatClear">${S.confirmClear?'Tap again to clear':'Clear'}</button>`:''}
+      <span class="row" style="gap:6px"><button class="btn sm ghost" data-act="chatSound" aria-pressed="${chatSoundOn()}" aria-label="${chatSoundOn()?'Turn chat sounds off':'Turn chat sounds on'}">${chatSoundOn()?'🔔':'🔕'}</button>${hostView?`<button class="btn sm ghost" data-act="chatMute">${muted?'Open chat':'Pause chat'}</button><button class="btn sm ghost" data-act="chatClear">${S.confirmClear?'Tap again to clear':'Clear'}</button>`:''}
       <button class="btn sm" data-act="chatToggle" aria-label="Close chat">✕</button></span></div>
     <div class="chatlog" id="chatlog">${list.map(m => {
       const mine = m.host ? hostView : (m.pid===S.pid && !hostView);
@@ -907,6 +908,24 @@ function chatHTML(){
 }
 const fmtTime = ms => ms ? new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date(ms)) : '';
 let lastChatSend = 0;
+/* chat alerts while the page is open: chime, buzz (Android) and an unread count in the tab title */
+function chatSoundOn(){ try{ return localStorage.getItem('ntp-chat-sound')!=='off'; }catch(e){ return S.chatSoundMem!==false; } }
+let chatAlertAt = Date.now(); // only messages that arrive after the page opens make a sound
+const baseTitle = document.title || 'Name That Photo';
+function chatAlerts(){
+  const hostView = S.isHost && S.view==='host';
+  const others = chatMsgs().filter(m => !(m.host ? hostView : (m.pid===S.pid && !hostView)));
+  const newest = others.length ? (others[others.length-1].at||0) : 0;
+  const looking = S.chatOpen && document.visibilityState==='visible';
+  if(newest > chatAlertAt){
+    chatAlertAt = newest;
+    if(chatSoundOn()){ tone('chat'); if(!looking && navigator.vibrate) try{ navigator.vibrate([60,40,60]); }catch(e){} }
+  }
+  const seen = chatSeen(), unread = looking ? 0 : others.filter(m => (m.at||0) > seen).length;
+  const t = (unread ? `(${unread>9?'9+':unread}) ` : '') + baseTitle;
+  if(document.title !== t) document.title = t;
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && S.chatOpen){ markChatSeen(); } try{ chatAlerts(); }catch(e){} });
 function sendChat(){
   const text = (S.inputs.chatText||'').trim().slice(0, CHAT_MAX);
   if(!text) return;
@@ -1015,6 +1034,7 @@ app.addEventListener('click', e => {
   const act = b.dataset.act, v = b.dataset.v, L = S.live, ep = curEp();
   const H = {
     chatToggle(){ S.chatOpen = !S.chatOpen; S.chatStick = true; if(S.chatOpen) markChatSeen(); render(); if(S.chatOpen){ const i = document.getElementById('chatText'); if(i && matchMedia('(pointer:fine)').matches) i.focus(); } },
+    chatSound(){ const on = !chatSoundOn(); S.chatSoundMem = on; try{ localStorage.setItem('ntp-chat-sound', on?'on':'off'); }catch(e){} if(on) tone('chat'); toast(on?'Chat sounds on':'Chat sounds off'); render(); },
     chatMute(){ setLive({chatMuted: !L.chatMuted}); },
     chatClear(){ if(!S.confirmClear){ S.confirmClear = true; render(); setTimeout(()=>{ S.confirmClear = false; render(); }, 3000); return; } S.confirmClear = false; setLive({chatClearedAt: Date.now()}); },
     chatDel(){
