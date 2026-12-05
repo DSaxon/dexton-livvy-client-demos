@@ -153,6 +153,20 @@ textarea{min-height:64px;resize:vertical}
 .subitem .meta{flex:1;min-width:180px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
 .subprev{max-width:240px;border-radius:8px;display:block}
 @media (prefers-reduced-motion:reduce){.bulbs{animation:none}.print{transform:none}}
+/* Family chat: a floating button and a drawer that stays put through every screen */
+.chatfab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.chatfab .badge{display:inline-block;min-width:20px;padding:1px 6px;margin-left:6px;border-radius:999px;background:var(--dahlia);color:#fff;font-size:12px}
+.chatbox{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:min(420px,calc(100vw - 32px));
+  max-height:min(560px,70vh);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.chathead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chatlog{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.msg{background:var(--bg2);border-radius:12px;padding:7px 10px;max-width:88%;align-self:flex-start;overflow-wrap:anywhere}
+.msg.mine{align-self:flex-end;background:#4a2f12}
+.msg.host{border:1px solid #6d5323}
+.msg .mw{font-size:12px;font-weight:800;color:var(--gold);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.msg .mw .t{color:var(--faint);font-weight:400;font-family:var(--mono)}
+.chatform{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.chatform input{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -849,8 +863,69 @@ function render(){
     if(S.stale) html += `<p class="footer">Scores may be out of date. Reconnecting\u2026</p>`;
     if(S.isHost) html += `<p class="footer">Share this link with the family: <span class="mono">${esc(location.origin+location.pathname)}</span></p>`;
   }
+  const log0 = document.getElementById('chatlog');
+  const stick = S.chatStick || !log0 || log0.scrollHeight - log0.scrollTop - log0.clientHeight < 40, top0 = log0 ? log0.scrollTop : 0;
+  html += chatHTML();
   app.innerHTML = html;
+  const log1 = document.getElementById('chatlog');
+  if(log1){ log1.scrollTop = stick ? log1.scrollHeight : top0; markChatSeen(); }
+  S.chatStick = false;
   if(aid){ const el = document.getElementById(aid); if(el){ el.focus({preventScroll:true}); if(sel && el.setSelectionRange) try{ el.setSelectionRange(sel[0], sel[1]); }catch(e){} } }
+}
+/* ---------- family chat ----------
+   Each player's messages live on their own players/{pid} doc (they can only write their own),
+   the host's on show/chat. Everyone reads all of them and the page merges them by time. */
+const CHAT_KEEP = 25, CHAT_MAX = 200;
+function chatMsgs(){
+  const out = [], cut = S.live.chatClearedAt || 0;
+  Object.entries(S.players).forEach(([pid,d]) => ((d && d.chat) || []).forEach(m => out.push({...m, pid})));
+  ((S.hostChat && S.hostChat.msgs) || []).forEach(m => out.push({...m, host:true}));
+  return out.filter(m => m && m.text && (m.at||0) > cut).sort((a,b) => (a.at||0)-(b.at||0)).slice(-100);
+}
+function chatSeen(){ try{ return +localStorage.getItem('ntp-chat-seen') || 0; }catch(e){ return S.chatSeenMem || 0; } }
+function markChatSeen(){ const t = Date.now(); S.chatSeenMem = t; try{ localStorage.setItem('ntp-chat-seen', String(t)); }catch(e){} }
+function chatHTML(){
+  if(S.status!=='live') return '';
+  const list = chatMsgs(), hostView = S.isHost && S.view==='host', joined = !!S.players[S.pid];
+  const muted = !!S.live.chatMuted;
+  if(!S.chatOpen){
+    const seen = chatSeen(), unread = list.filter(m => (m.at||0) > seen && !(m.pid===S.pid && !m.host) && !(m.host && hostView)).length;
+    return `<button class="btn gold chatfab" data-act="chatToggle" aria-label="Open family chat">💬 Chat${unread?`<span class="badge">${unread>9?'9+':unread}</span>`:''}</button>`;
+  }
+  const canSend = hostView || (joined && !muted);
+  return `<section class="chatbox" aria-label="Family chat">
+    <div class="chathead"><span class="eyebrow">Family chat${muted?' · paused':''}</span>
+      <span class="row" style="gap:6px">${hostView?`<button class="btn sm ghost" data-act="chatMute">${muted?'Open chat':'Pause chat'}</button><button class="btn sm ghost" data-act="chatClear">${S.confirmClear?'Tap again to clear':'Clear'}</button>`:''}
+      <button class="btn sm" data-act="chatToggle" aria-label="Close chat">✕</button></span></div>
+    <div class="chatlog" id="chatlog">${list.map(m => {
+      const mine = m.host ? hostView : (m.pid===S.pid && !hostView);
+      return `<div class="msg ${mine?'mine':''} ${m.host?'host':''}"><div class="mw">${m.host?'🎙 Host':esc(nameOf(m.pid))}${!m.host&&role(m.pid)==='council'?' <span class="chip council">Council</span>':''}<span class="t">${esc(fmtTime(m.at))}</span>
+        ${hostView?`<button class="btn sm ghost" style="padding:1px 8px;font-size:11px" data-act="chatDel" data-pid="${esc(m.host?'':m.pid)}" data-id="${esc(m.id)}">Delete</button>`:''}</div>${esc(m.text)}</div>`; }).join('') || '<p class="muted small">No messages yet. Say hi to the family!</p>'}</div>
+    ${canSend ? `<form class="chatform" data-form="chat"><input type="text" id="chatText" data-in="chatText" maxlength="${CHAT_MAX}" autocomplete="off" placeholder="${hostView?'Message everyone as the host':'Say something to the family'}" value="${esc(S.inputs.chatText||'')}" aria-label="Chat message"><button class="btn gold sm" type="submit">Send</button></form>`
+      : `<p class="small muted" style="padding:10px 14px;border-top:1px solid var(--line)">${muted?'The host paused the chat.':'Join the show to chat.'}</p>`}
+  </section>`;
+}
+const fmtTime = ms => ms ? new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date(ms)) : '';
+let lastChatSend = 0;
+function sendChat(){
+  const text = (S.inputs.chatText||'').trim().slice(0, CHAT_MAX);
+  if(!text) return;
+  if(Date.now()-lastChatSend < 1200){ toast('Slow down a little.'); return; }
+  lastChatSend = Date.now();
+  const msg = {id: uid(), text, at: Date.now()};
+  S.inputs.chatText = '';
+  S.chatStick = true;
+  if(S.isHost && S.view==='host'){
+    const msgs = [...((S.hostChat && S.hostChat.msgs) || []), msg].slice(-60);
+    S.hostChat = {msgs}; render();
+    writeDoc('show/chat', {msgs}).catch(()=>{});
+  } else {
+    const me = S.players[S.pid]; if(!me) return;
+    const chat = [...(me.chat || []), msg].slice(-CHAT_KEEP);
+    S.players = {...S.players, [S.pid]: {...me, chat}}; S.myChat = chat; render();
+    S.db.doc('players/'+S.pid).update({chat}).catch(e => toast(errText(e)));
+  }
+  markChatSeen();
 }
 /* ---------- who's here: each joined player checks in every 20 seconds while a show is on ---------- */
 const HERE_MS = 75000;
@@ -926,6 +1001,7 @@ app.addEventListener('submit', e => {
     toast('Objection sent. The Council votes next.');
     return;
   }
+  if(f.dataset.form==='chat'){ e.preventDefault(); sendChat(); return; }
   if(f.dataset.form!=='answer') return;
   e.preventDefault();
   const key = f.dataset.key, input = f.querySelector('input'), text = (input.value||'').trim();
@@ -938,6 +1014,17 @@ app.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if(!b) return;
   const act = b.dataset.act, v = b.dataset.v, L = S.live, ep = curEp();
   const H = {
+    chatToggle(){ S.chatOpen = !S.chatOpen; S.chatStick = true; if(S.chatOpen) markChatSeen(); render(); if(S.chatOpen){ const i = document.getElementById('chatText'); if(i && matchMedia('(pointer:fine)').matches) i.focus(); } },
+    chatMute(){ setLive({chatMuted: !L.chatMuted}); },
+    chatClear(){ if(!S.confirmClear){ S.confirmClear = true; render(); setTimeout(()=>{ S.confirmClear = false; render(); }, 3000); return; } S.confirmClear = false; setLive({chatClearedAt: Date.now()}); },
+    chatDel(){
+      const id = b.dataset.id, p = b.dataset.pid;
+      if(!p){ const msgs = ((S.hostChat||{}).msgs||[]).filter(m => m.id!==id); S.hostChat = {msgs}; render(); writeDoc('show/chat', {msgs}).catch(()=>{}); return; }
+      const d = S.players[p]; if(!d) return;
+      const chat = (d.chat||[]).filter(m => m.id!==id);
+      S.players = {...S.players, [p]: {...d, chat}}; render();
+      S.db.doc('players/'+p).update({chat}).catch(e => toast(errText(e)));
+    },
     savePhoto(){
       const src = photoSrc(v); if(!src) return;
       const name = (b.dataset.name||'photo').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.jpg';
@@ -964,7 +1051,7 @@ app.addEventListener('click', e => {
     join(){
       const name = (S.inputs.joinName||'').trim();
       if(!name){ toast('Add your name first.'); return; }
-      const doc = {name, role: S.inputs.joinRole==='council'?'council':'contestant', joinedAt: Date.now(), seenAt: Date.now()};
+      const doc = {name, role: S.inputs.joinRole==='council'?'council':'contestant', joinedAt: Date.now(), seenAt: Date.now(), ...(S.myChat ? {chat: S.myChat} : {})};
       S.players = {...S.players, [S.pid]: doc}; render();
       writeDoc('players/'+S.pid, doc).catch(() => { const p={...S.players}; delete p[S.pid]; S.players=p; S.canWrite=false; render(); });
     },
@@ -1211,6 +1298,7 @@ async function boot(){
   const fresh = m => { if(m && !m.fromCache){ clearTimeout(stale); S.stale = false; } };
   const onErr = () => { clearTimeout(stale); S.stale = true; render(); };
   let lastPhaseKey = '', lastMarks = null;
+  db.doc('show/chat').onSnapshot(s => { S.hostChat = s.exists ? s.data() : {msgs:[]}; render(); }, ()=>{});
   db.doc('show/live').onSnapshot(s => {
     fresh(s.metadata); S.live = s.exists ? s.data() : {};
     const pk = (S.live.phase||'')+':'+(S.live.q||0);
@@ -1225,7 +1313,7 @@ async function boot(){
     lastMarks = my; render();
   }, onErr);
   db.collection('episodes').onSnapshot(q => { fresh(q.metadata); S.episodes = q.docs.map(d => ({id:d.id, questions:[], ...d.data()})); render(); }, onErr);
-  db.collection('players').onSnapshot(q => { fresh(q.metadata); const m={}; q.docs.forEach(d => m[d.id]=d.data()); S.players = m; render(); if(!lastBeat) heartbeat(true); }, onErr);
+  db.collection('players').onSnapshot(q => { fresh(q.metadata); const m={}; q.docs.forEach(d => m[d.id]=d.data()); S.players = m; if(m[S.pid] && m[S.pid].chat) S.myChat = m[S.pid].chat; render(); if(!lastBeat) heartbeat(true); }, onErr);
   db.collection('answers').onSnapshot(q => { fresh(q.metadata); const m={}; q.docs.forEach(d => m[d.id]=d.data()); S.answers = m; render(); }, onErr);
   db.collection('submissions/'+S.pid+'/items').onSnapshot(q => { const m={}; q.docs.forEach(d => m[d.id]=d.data()); S.mySubs = m; render(); }, ()=>{});
 }
